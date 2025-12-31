@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ADR Naranjo Scale</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{font-family:Arial;background:#f2f6ff;padding:15px;}
+    h2{text-align:center;color:#003366;}
+    .question{background:#fff;padding:12px;margin-bottom:10px;border-radius:8px;}
+    button{width:100%;padding:15px;background:#003366;color:white;border:none;border-radius:8px;font-size:18px;}
+    .result{margin-top:20px;padding:15px;background:#e6ffe6;border-radius:8px;font-size:18px;text-align:center;}
+  </style>
+</head>
+
+<body>
+<h2>Naranjo ADR Probability Scale</h2>
+
+<form id="form">
+
+<script>
+const questions=[
+ {q:"Did the adverse event occur after the suspected drug was started?",y:2,n:-1,d:0},
+ {q:"Was the suspected drug stopped after the reaction?",y:1,n:0,d:0},
+ {q:"Did the reaction improve after stopping the drug?",y:1,n:0,d:0},
+ {q:"Was the drug reintroduced?",y:0,n:0,d:0},
+ {q:"Did the reaction reappear after reintroduction?",y:2,n:-1,d:0},
+ {q:"Were other drugs taken simultaneously?",y:-1,n:1,d:0},
+ {q:"Is there relevant medical history explaining the reaction?",y:-1,n:2,d:0},
+ {q:"Are there previous reports of this reaction?",y:1,n:0,d:0},
+ {q:"Was the reaction confirmed by investigations?",y:1,n:0,d:0},
+ {q:"Was the drug level toxic?",y:1,n:0,d:0},
+ {q:"Did the reaction worsen with dose increase?",y:1,n:0,d:0},
+ {q:"Did the reaction reduce with dose reduction?",y:1,n:0,d:0},
+ {q:"Was the reaction life-threatening or required hospitalization?",y:1,n:0,d:0},
+ {q:"Did the reaction cause disability or congenital anomaly?",y:1,n:0,d:0},
+ {q:"Did the patient recover after the reaction?",y:1,n:0,d:0},
+ {q:"Is there no alternative cause for the reaction?",y:2,n:-1,d:0}
+];
+
+questions.forEach((i,x)=>{
+ document.write(`<div class="question"><b>${x+1}. ${i.q}</b><br>
+ <input type="radio" name="q${x}" value="${i.y}" required> Yes<br>
+ <input type="radio" name="q${x}" value="${i.n}"> No<br>
+ <input type="radio" name="q${x}" value="${i.d}"> Don't Know</div>`);
+});
+</script>
+
+<button type="button" onclick="calc()">Submit</button>
+</form>
+
+<div id="out" class="result"></div>
+
+<script>
+function calc(){
+ let s=0;
+ for(let i=0;i<questions.length;i++){
+  s+=parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+ }
+ let r=s>=9?"Definite ADR":s>=5?"Probable ADR":s>=1?"Possible ADR":"Doubtful ADR";
+ document.getElementById("out").innerHTML="Score: <b>"+s+"</b><br>Result: <b>"+r+"</b>";
+}
+</script>
+
+</body>
+</html>
